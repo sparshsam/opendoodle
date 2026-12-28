@@ -28,7 +28,7 @@ npm run preview        # serve dist/ on localhost:4173 with production CSP heade
 npm run lint           # ESLint (flat config, typescript-eslint + react-hooks)
 npm run typecheck      # tsc --noEmit
 npm run test           # Vitest unit (tests/unit) + component (tests/component) — 152 tests
-npm run test:e2e       # Playwright Chromium (tests/e2e) against preview — 22 tests
+npm run test:e2e       # Playwright Chromium (tests/e2e) against preview — 24 tests
 npm run check          # lint + typecheck + test + build
 scripts/ci.sh [--e2e]  # full local pipeline + bundle budget gate
 npm run icons          # scripts/generate-icons.js → canonical icon + all platform icons

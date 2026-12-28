@@ -44,7 +44,7 @@ First public release — a complete, offline-capable digital stationery studio.
 - Responsive editor for phone, tablet and desktop with accessible sheets/dialogs, keyboard
   shortcuts, help dialog, light/dark themes and reduced-motion support.
 - Complete repository: documentation (`docs/`), platform integration scaffolding (`platforms/`),
-  CI workflow, 152 unit/component tests and 22 Playwright end-to-end tests.
+  CI workflow, 152 unit/component tests and 24 Playwright end-to-end tests.
 
 ### Known limitations
 

@@ -93,6 +93,139 @@ test.describe('Editor tools', () => {
     expect(errors).toEqual([]);
   });
 
+  test('transform handles scale and rotate; flip and delete work', async ({ page }) => {
+    const errors = trackConsoleErrors(page);
+    await openFreshPage(page);
+    await pickInstrument(page, /Ink & Pen/i, /Brush Pen/);
+    await page.locator('.dock-btn--size').click();
+    await page.getByRole('dialog', { name: 'Size' }).getByRole('button', { name: '16', exact: true }).click();
+    await page.keyboard.press('Escape');
+    const bar = page.getByRole('toolbar', { name: 'Selection options' });
+
+    // --- scale with a corner handle -----------------------------------------
+    await drawMouseStroke(page, [
+      { x: 610, y: 440 },
+      { x: 632, y: 440 },
+    ]);
+    await page.waitForTimeout(120);
+    expect(isDark(await sampleCanvas(page, 620, 440))).toBe(true);
+    await page.keyboard.press('v');
+    await drawMouseStroke(page, [
+      { x: 588, y: 414 },
+      { x: 656, y: 466 },
+    ]);
+    await bar.getByRole('button', { name: /Transform/i }).click();
+    // drag the bottom-right handle outward → mark scales about the centre
+    await drawMouseStroke(page, [
+      { x: 656, y: 466 },
+      { x: 744, y: 526 },
+    ]);
+    await page.keyboard.press('Enter');
+    await page.waitForTimeout(150);
+    expect(isDark(await sampleCanvas(page, 645, 440))).toBe(true);
+
+    // --- flip horizontal on a fresh mark at y=600 ----------------------------
+    await page.keyboard.press('b');
+    await drawMouseStroke(page, [
+      { x: 600, y: 600 },
+      { x: 622, y: 600 },
+    ]);
+    await page.keyboard.press('v');
+    await drawMouseStroke(page, [
+      { x: 586, y: 574 },
+      { x: 684, y: 626 },
+    ]);
+    await bar.getByRole('button', { name: /Transform/i }).click();
+    await bar.getByRole('button', { name: /Flip H/i }).click();
+    await page.keyboard.press('Enter');
+    await page.waitForTimeout(150);
+    expect(isDark(await sampleCanvas(page, 610, 600))).toBe(false);
+    expect(isDark(await sampleCanvas(page, 660, 600))).toBe(true);
+
+    // --- delete the mirrored mark -------------------------------------------
+    await drawMouseStroke(page, [
+      { x: 640, y: 574 },
+      { x: 700, y: 626 },
+    ]);
+    await bar.getByRole('button', { name: /Delete/i }).click();
+    await page.waitForTimeout(150);
+    expect(isDark(await sampleCanvas(page, 660, 600))).toBe(false);
+    await page.keyboard.press('Escape');
+
+    // --- rotate via the rotate handle at y=720 --------------------------------
+    await page.keyboard.press('b');
+    await drawMouseStroke(page, [
+      { x: 604, y: 720 },
+      { x: 644, y: 720 },
+    ]);
+    await page.keyboard.press('v');
+    await drawMouseStroke(page, [
+      { x: 584, y: 690 },
+      { x: 664, y: 750 },
+    ]);
+    await bar.getByRole('button', { name: /Transform/i }).click();
+    // selection centre ~ (624,720); rotate handle sits 30px above the top-centre (~624,660)
+    await drawMouseStroke(page, [
+      { x: 624, y: 660 },
+      { x: 690, y: 720 },
+    ]);
+    await page.keyboard.press('Enter');
+    await page.waitForTimeout(150);
+    expect(isDark(await sampleCanvas(page, 624, 738))).toBe(true);
+    expect(isDark(await sampleCanvas(page, 604, 720))).toBe(false);
+    await waitForSaved(page);
+    expect(errors).toEqual([]);
+  });
+
+  test('layer opacity and blend mode change how layers composite', async ({ page }) => {
+    const errors = trackConsoleErrors(page);
+    await openFreshPage(page);
+    await pickInstrument(page, /Ink & Pen/i, /Brush Pen/);
+
+    const setHex = async (hex: string) => {
+      await page.locator('.dock-btn--swatch').click();
+      const tray = page.getByRole('dialog', { name: 'Color tray' });
+      const input = tray.getByLabel('Hex color value');
+      await input.fill(hex);
+      await input.press('Enter');
+      await page.keyboard.press('Escape');
+    };
+    await setHex('#cc0000');
+    await drawMouseStroke(page, [
+      { x: 600, y: 440 },
+      { x: 680, y: 440 },
+    ]);
+
+    // second layer with blue on top
+    await page.getByRole('button', { name: /Layers, 1 total/i }).click();
+    const layers = page.getByRole('dialog', { name: 'Layers' });
+    await layers.getByRole('button', { name: /Add layer/i }).click();
+    await page.keyboard.press('Escape');
+    await setHex('#0000cc');
+    await drawMouseStroke(page, [
+      { x: 600, y: 440 },
+      { x: 680, y: 440 },
+    ]);
+    await page.waitForTimeout(150);
+    const blueTop = await sampleCanvas(page, 640, 440);
+    expect(blueTop[2]).toBeGreaterThan(blueTop[0] + 60);
+
+    // opacity 0 hides the top layer, revealing red
+    await page.getByRole('button', { name: /Layers, 2 total/i }).click();
+    await layers.locator('#layer-opacity').fill('0');
+    await page.waitForTimeout(150);
+    const revealed = await sampleCanvas(page, 640, 440);
+    expect(revealed[0]).toBeGreaterThan(revealed[2] + 60);
+
+    // opacity 100 + multiply blend produces a dark crossing
+    await layers.locator('#layer-opacity').fill('1');
+    await layers.getByLabel('Blend mode').selectOption('multiply');
+    await page.waitForTimeout(150);
+    const multiplied = await sampleCanvas(page, 640, 440);
+    expect(multiplied[0] + multiplied[1] + multiplied[2]).toBeLessThan(250);
+    expect(errors).toEqual([]);
+  });
+
   test('ruler places a guide and strokes snap along it', async ({ page }) => {
     const errors = trackConsoleErrors(page);
     await openFreshPage(page);
