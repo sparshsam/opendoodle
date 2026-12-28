@@ -66,7 +66,7 @@ describe('pixel blending', () => {
     expect(data[0]).toBe(0);
   });
 
-  it('mixPixel pulls colour toward the source', () => {
+  it('mixPixel pulls color toward the source', () => {
     const data = new Uint8ClampedArray([0, 0, 0, 255]);
     mixPixel(data, 0, 200, 100, 50, 1, 0.5);
     expect(pixel(data)).toEqual([100, 50, 25, 255]);
@@ -140,7 +140,7 @@ describe('tile layer', () => {
 });
 
 describe('papers', () => {
-  it('exposes 12 unique papers with valid colours', () => {
+  it('exposes 12 unique papers with valid colors', () => {
     expect(PAPERS).toHaveLength(12);
     expect(new Set(PAPERS.map((p) => p.id)).size).toBe(12);
     expect(getPaper('nope').id).toBe('warm-cream');
@@ -152,7 +152,7 @@ describe('papers', () => {
     expect(a).toBe(b); // cached
     expect(a.image.width).toBe(512);
     expect(a.image.data.length).toBe(512 * 512 * 4);
-    // base colour appears on a non-pattern paper
+    // base color appears on a non-pattern paper
     const warm = getPaperTexture(getPaper('warm-cream'));
     const i = (100 * 512 + 100) * 4;
     expect(warm.image.data[i + 3]).toBe(255);

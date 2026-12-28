@@ -76,7 +76,7 @@ function makeChunk(type: string, data: Uint8Array): Uint8Array {
   return out;
 }
 
-/** Encode RGBA pixels as a PNG (8-bit, colour type 6) using the Compression Streams API. */
+/** Encode RGBA pixels as a PNG (8-bit, color type 6) using the Compression Streams API. */
 export async function encodePng(image: ImageDataLike): Promise<Uint8Array> {
   const { width, height, data } = image;
   if (!Number.isInteger(width) || !Number.isInteger(height) || width < 1 || height < 1) {
@@ -160,7 +160,7 @@ export async function decodePng(bytes: Uint8Array): Promise<ImageDataLike> {
   }
   if (!sawIhdr) throw new Error('PNG missing IHDR');
   if (bitDepth !== 8 || (colorType !== 6 && colorType !== 2)) {
-    throw new Error(`Unsupported PNG format (bit depth ${bitDepth}, colour type ${colorType})`);
+    throw new Error(`Unsupported PNG format (bit depth ${bitDepth}, color type ${colorType})`);
   }
   if (interlace !== 0) throw new Error('Interlaced PNG is not supported');
   if (width < 1 || height < 1 || width > 16384 || height > 16384) throw new Error('PNG dimensions out of range');

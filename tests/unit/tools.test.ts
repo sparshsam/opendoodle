@@ -166,7 +166,7 @@ describe('shapes', () => {
 });
 
 describe('smudge tool', () => {
-  it('drags colour across a boundary and mixes it', () => {
+  it('drags color across a boundary and mixes it', () => {
     const layer = new TileLayer(256, 256, false);
     const tile = layer.getOrCreateTile(0, 0)!;
     for (let y = 0; y < 256; y++) {
@@ -181,7 +181,7 @@ describe('smudge tool', () => {
     tile.touch();
     const smudge = new SmudgeSession({ layer, size: 20, strength: 0.8, touch: () => {} });
     for (let x = 100; x <= 180; x += 2) smudge.addPoint(x, 128);
-    // colour dragged right of the boundary
+    // color dragged right of the boundary
     let dragged = 0;
     for (let y = 118; y < 138; y++) {
       for (let x = 132; x < 175; x++) {
@@ -300,7 +300,7 @@ describe('guides and eyedropper', () => {
     expect(snapped.y).toBeCloseTo(100, 0);
   });
 
-  it('picks colours from a layer and ignores transparency', () => {
+  it('picks colors from a layer and ignores transparency', () => {
     const layer = runStroke('gel', { color: '#336699', settings: { size: 12 } });
     const picked = pickColor(layer, 128, 128);
     expect(picked?.hex).toBe('#336699');

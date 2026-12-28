@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>OpenDoodle — A calm digital stationery studio</title>
+    <meta
+      name="description"
+      content="Free, open-source, local-first drawing, painting and coloring studio with 22 authentic art supplies. No accounts, no subscriptions, no tracking."
+    />
+    <meta name="theme-color" content="#000000" />
+    <meta name="color-scheme" content="dark light" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="icon" href="/icons/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/icons/favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="icon" href="/icons/favicon.ico" sizes="any" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+    <meta name="apple-mobile-web-app-title" content="OpenDoodle" />
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="OpenDoodle — A calm digital stationery studio" />
+    <meta
+      property="og:description"
+      content="22 authentic art supplies for drawing, painting and coloring — local-first, offline, free and open source."
+    />
+    <meta property="og:image" content="https://doodle.kovina.org/social-preview.png" />
+    <meta property="og:url" content="https://doodle.kovina.org/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="OpenDoodle" />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="OpenDoodle — A calm digital stationery studio" />
+    <meta
+      name="twitter:description"
+      content="22 authentic art supplies for drawing, painting and coloring — local-first, offline, free and open source."
+    />
+    <meta name="twitter:image" content="https://doodle.kovina.org/social-preview.png" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "OpenDoodle",
+        "applicationCategory": "DesignApplication",
+        "operatingSystem": "Web, Windows, macOS, Linux, Android, iOS",
+        "description": "Free, open-source, local-first digital stationery studio for drawing, doodling, sketching, painting and coloring.",
+        "url": "https://doodle.kovina.org/",
+        "image": "https://doodle.kovina.org/social-preview.png",
+        "author": {
+          "@type": "Person",
+          "name": "Sparsh Sam",
+          "url": "https://sparshsam.github.io"
+        },
+        "license": "https://www.gnu.org/licenses/agpl-3.0.html",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      }
+    </script>
+
+    <script src="/theme-boot.js"></script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>
+      <div style="padding: 48px 24px; font-family: system-ui, sans-serif; max-width: 640px; margin: 0 auto">
+        <h1>OpenDoodle</h1>
+        <p>
+          OpenDoodle is a local-first digital stationery studio for drawing, painting and coloring.
+          It needs JavaScript to run the canvas. Everything you make stays on your device — no
+          account, no tracking, no subscription.
+        </p>
+      </div>
+    </noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

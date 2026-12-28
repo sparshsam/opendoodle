@@ -1,6 +1,6 @@
 /**
- * OpenDoodle colour utilities.
- * Pure functions, no DOM. Colours are RGB 0–255 with optional alpha 0–1.
+ * OpenDoodle color utilities.
+ * Pure functions, no DOM. Colors are RGB 0–255 with optional alpha 0–1.
  */
 
 export interface RGB {
@@ -51,7 +51,7 @@ export function normalizeHex(hex: string): string {
       .toLowerCase()}`;
   }
   if (raw.length === 6) return `#${raw.toLowerCase()}`;
-  throw new Error(`Invalid hex colour: ${hex}`);
+  throw new Error(`Invalid hex color: ${hex}`);
 }
 
 export function hexToRgb(hex: string): RGB {
@@ -97,7 +97,7 @@ export function relativeLuminance(rgb: RGB): number {
   );
 }
 
-/** WCAG contrast ratio between two opaque colours (1–21). */
+/** WCAG contrast ratio between two opaque colors (1–21). */
 export function contrastRatio(a: RGB, b: RGB): number {
   const la = relativeLuminance(a);
   const lb = relativeLuminance(b);
@@ -132,9 +132,9 @@ export function hsvToRgb(hsv: HSV): RGB {
   const c = v * s;
   const x = c * (1 - Math.abs(((h / 60) % 2) - 1));
   const m = v - c;
-  let r = 0;
-  let g = 0;
-  let b = 0;
+  let r: number;
+  let g: number;
+  let b: number;
   if (h < 60) [r, g, b] = [c, x, 0];
   else if (h < 120) [r, g, b] = [x, c, 0];
   else if (h < 180) [r, g, b] = [0, c, x];
@@ -189,7 +189,7 @@ export function mixOklab(a: RGB, b: RGB, t: number): RGB {
 
 // ---------------------------------------------------------------------------
 // Pigment (RYB) mixing — a pragmatic subtractive approximation for the
-// "Mix well" and wet-media colour mixing. Real subtractive mixing needs
+// "Mix well" and wet-media color mixing. Real subtractive mixing needs
 // spectral data; RYB interpolation gives intuitive artist results
 // (blue + yellow → green, red + yellow → orange).
 // ---------------------------------------------------------------------------
@@ -270,7 +270,7 @@ export function rgbToRyb(rgb: RGB): Triple {
   return best;
 }
 
-/** Subtractive pigment mix of two RGB colours. t=0 → a, t=1 → b. */
+/** Subtractive pigment mix of two RGB colors. t=0 → a, t=1 → b. */
 export function mixPigment(a: RGB, b: RGB, t: number): RGB {
   const k = clamp(t, 0, 1);
   const pa = rgbToRyb(a);
@@ -282,7 +282,7 @@ export function mixPigment(a: RGB, b: RGB, t: number): RGB {
   );
 }
 
-/** Weighted average of RGB colours (simple linear blend used in wet media). */
+/** Weighted average of RGB colors (simple linear blend used in wet media). */
 export function mixRgb(a: RGB, b: RGB, t: number): RGB {
   const k = clamp(t, 0, 1);
   return {

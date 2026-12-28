@@ -10,7 +10,7 @@ export interface SmudgeOptions {
 }
 
 /**
- * Finger blender: drags pigment along the stroke by carrying colour under the brush
+ * Finger blender: drags pigment along the stroke by carrying color under the brush
  * and mixing it into neighbouring pixels.
  */
 export class SmudgeSession {
@@ -109,7 +109,7 @@ export class SmudgeSession {
             const i = (ly * TILE_SIZE + lx) * 4;
             const data = tile.data;
             const da = data[i + 3] / 255;
-            // drag carried colour into the pixel, weighted by pressure/strength
+            // drag carried color into the pixel, weighted by pressure/strength
             const k = clamp(strength * falloff * 0.65, 0, 0.85);
             if (carry.a <= 0.01 || k <= 0.001) continue;
             const outA = clamp(da + carry.a * falloff * strength * 0.5, 0, 1);

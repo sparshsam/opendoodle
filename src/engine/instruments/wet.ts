@@ -19,9 +19,9 @@ export interface WetParams {
   bristle: number;
   /** Impasto relief strength (oil). */
   relief: number;
-  /** Colour pickup from existing paint (oil). */
+  /** Color pickup from existing paint (oil). */
   pickup: number;
-  /** Watercolour rim profile radius. */
+  /** Watercolor rim profile radius. */
   rimRadius: number;
 }
 
@@ -173,7 +173,7 @@ function createWatercolorRenderer(
             }
             continue;
           }
-          // interior bleed: pull colour from painted neighbours
+          // interior bleed: pull color from painted neighbours
           let r = src[i];
           let g = src[i + 1];
           let b = src[i + 2];
@@ -294,7 +294,7 @@ function createOpaquePaintRenderer(
 
       if (pickup > 0) {
         // Sample the paint just ahead of the dab — untouched by this stroke — so the
-        // brush loads up with underlying colour like a real dirty brush.
+        // brush loads up with underlying color like a real dirty brush.
         const len = Math.hypot(dab.dirX, dab.dirY) || 1;
         const sx = dab.x + (dab.dirX / len) * (radius + 1.5);
         const sy = dab.y + (dab.dirY / len) * (radius + 1.5);
@@ -328,7 +328,7 @@ function createOpaquePaintRenderer(
         let cr = dabColor.r;
         let cg = dabColor.g;
         let cb = dabColor.b;
-        // subtle bristle colour variation
+        // subtle bristle color variation
         const bv = (band - 0.5) * 0.14 * bristleAmt;
         cr *= 1 + bv;
         cg *= 1 + bv;

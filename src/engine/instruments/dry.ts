@@ -23,7 +23,7 @@ export interface DryParams {
   spacing: number;
   /** Per-pixel dusty alpha jitter (0–1). */
   texture: number;
-  /** Slight colour variation toward light/dark (0–1). */
+  /** Slight color variation toward light/dark (0–1). */
   pigmentVariation: number;
 }
 
@@ -99,7 +99,7 @@ export function createDryRenderer(env: InstrumentEnv, def: InstrumentDefinition)
         // dusty micro-texture so strokes don't look airbrushed
         const t = hash2(Math.floor(x), Math.floor(y), seed);
         const texture = 1 - p.texture * (0.5 - t);
-        let alpha = dabAlpha * tip * cov * texture;
+        const alpha = dabAlpha * tip * cov * texture;
         if (alpha <= 0.001) return;
 
         let color: RGB = baseColor;

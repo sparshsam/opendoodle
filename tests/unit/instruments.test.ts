@@ -55,7 +55,7 @@ describe('stationery catalogue', () => {
     for (const name of REQUIRED_NAMES) expect(names).toContain(name);
   });
 
-  it('defines valid controls, defaults, colours and presets', () => {
+  it('defines valid controls, defaults, colors and presets', () => {
     for (const def of STATIONERY) {
       expect(def.controls.map((c) => c.key)).toContain('size');
       expect(def.controls.map((c) => c.key)).toContain('opacity');
@@ -249,7 +249,7 @@ describe('material families are genuinely distinct', () => {
     expect(ms.maxAlpha).toBeGreaterThan(hs.maxAlpha + 0.2);
   });
 
-  it('marker multiply layers darken where two colours cross', () => {
+  it('marker multiply layers darken where two colors cross', () => {
     const first = runStroke('marker', { color: '#e0b000', settings: { size: 20, angle: 45 } });
     const single = pixelStats(first);
     runStroke('marker', {
@@ -290,7 +290,7 @@ describe('material families are genuinely distinct', () => {
     expect(columnSoftness(wc, 128, ws.maxAlpha)).toBeGreaterThan(0.4);
   });
 
-  it('oil picks up and mixes with colour underneath; acrylic covers it', () => {
+  it('oil picks up and mixes with color underneath; acrylic covers it', () => {
     const red = { r: 220, g: 40, b: 40 };
     const blue = { r: 40, g: 60, b: 220 };
     const oil = runStroke('oil', { color: red, settings: { size: 22, thickness: 0.8 } });
@@ -349,7 +349,7 @@ describe('erasers behave differently', () => {
     expect(k).toBeGreaterThan(0.05);
     expect(k).toBeLessThan(0.95);
 
-    // kneaded smudging across a colour boundary
+    // kneaded smudging across a color boundary
     const split = new TileLayer(256, 256, false);
     const tile = split.getOrCreateTile(0, 0)!;
     for (let y = 0; y < 256; y++) {
@@ -419,7 +419,7 @@ describe('stroke safety and symmetry', () => {
     });
     const stats = pixelStats(layer);
     // six rotated copies should touch all four quadrants
-    let q = [false, false, false, false];
+    const q = [false, false, false, false];
     for (let y = 0; y < 256; y += 2) {
       for (let x = 0; x < 256; x += 2) {
         if (layer.readPixel(x, y).a > 0.3) {

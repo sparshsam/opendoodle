@@ -30,7 +30,7 @@ function blendChannel(mode: LayerBlendMode, cb: number, cs: number): number {
 }
 
 /**
- * Blend a source colour (straight RGB 0–255, alpha 0–1) into a pixel buffer at byte index `i`.
+ * Blend a source color (straight RGB 0–255, alpha 0–1) into a pixel buffer at byte index `i`.
  * Follows W3C compositing: source-over with optional separable blend mode.
  */
 export function blendPixel(
@@ -102,7 +102,7 @@ export function mixPixel(
   a: number,
   mix: number,
 ): void {
-  // mix = 0 → keep destination, 1 → replace by source (colour only; alpha stays max)
+  // mix = 0 → keep destination, 1 → replace by source (color only; alpha stays max)
   const k = mix < 0 ? 0 : mix > 1 ? 1 : mix;
   data[i] = Math.round(data[i] + (r - data[i]) * k);
   data[i + 1] = Math.round(data[i + 1] + (g - data[i + 1]) * k);
@@ -152,7 +152,7 @@ export function sampleBilinear(
     const i = (cy * width + cx) * 4;
     const wa = (data[i + 3] / 255) * w;
     if (wa === 0) continue;
-    // weight colour by alpha for correct transparent edges
+    // weight color by alpha for correct transparent edges
     r += data[i] * wa;
     g += data[i + 1] * wa;
     b += data[i + 2] * wa;

@@ -102,7 +102,7 @@ export const STATIONERY: InstrumentDefinition[] = [
     family: 'dry',
     description: 'Waxy pigment that layers, blends and burnishes',
     glyph: 'colored-pencil',
-    keywords: ['colour', 'color', 'pencil', 'wax'],
+    keywords: ['color', 'color', 'pencil', 'wax'],
     defaultColor: '#c0392b',
     controls: dryControls(4, 40, 0.8, 0.85),
     presets: [
@@ -225,8 +225,8 @@ export const STATIONERY: InstrumentDefinition[] = [
     params: {
       hardness: 0.3,
       grain: 0.9,
-      grainContrast: 1.45,
-      flow: 0.42,
+      grainContrast: 1.15,
+      flow: 0.52,
       minRadius: 0.55,
       tiltStretch: 0.6,
       scatter: 0.25,
@@ -474,7 +474,7 @@ export const STATIONERY: InstrumentDefinition[] = [
     family: 'wet',
     description: 'Translucent wash with granulation, blooms and darker wet edges',
     glyph: 'watercolor',
-    keywords: ['watercolour', 'wash', 'wet', 'paint', 'glaze'],
+    keywords: ['watercolor', 'wash', 'wet', 'paint', 'glaze'],
     defaultColor: '#2f5d9e',
     controls: [
       sizeControl(28, 160),
@@ -534,7 +534,7 @@ export const STATIONERY: InstrumentDefinition[] = [
     id: 'oil',
     name: 'Oil Paint',
     family: 'wet',
-    description: 'Thick impasto oil that picks up and mixes with wet colour',
+    description: 'Thick impasto oil that picks up and mixes with wet color',
     glyph: 'oil',
     keywords: ['oil', 'impasto', 'paint', 'thick', 'brush'],
     defaultColor: '#b5452b',

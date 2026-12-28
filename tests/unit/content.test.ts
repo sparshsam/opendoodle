@@ -8,7 +8,7 @@ import { getInstrument } from '../../src/engine/instruments';
 import { isValidHex } from '../../src/engine/core/color';
 
 describe('palettes', () => {
-  it('ships curated palettes with valid unique colours', () => {
+  it('ships curated palettes with valid unique colors', () => {
     expect(PALETTES.length).toBeGreaterThanOrEqual(8);
     expect(new Set(PALETTES.map((p) => p.id)).size).toBe(PALETTES.length);
     for (const palette of PALETTES) {
@@ -51,7 +51,7 @@ describe('coloring sheets', () => {
 });
 
 describe('papers and presets', () => {
-  it('papers have unique ids, valid named colours', () => {
+  it('papers have unique ids, valid named colors', () => {
     expect(PAPERS).toHaveLength(12);
     for (const paper of PAPERS) {
       expect(isValidHex(paper.baseColor)).toBe(true);

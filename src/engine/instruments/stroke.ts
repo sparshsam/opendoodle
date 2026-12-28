@@ -122,11 +122,9 @@ export class StrokeSession {
 
     // interpolate dabs along the smoothed path
     const spacing = Math.max(0.6, this.renderer.spacing(this.env.settings));
-    let travelled = 0;
     let budget = spacing - this.residual;
     while (budget <= pathLen) {
-      travelled = budget;
-      const t = travelled / pathLen;
+      const t = budget / pathLen;
       this.dist += budget;
       const dab = this.makeDab(
         prevX + pathDx * t,

@@ -60,10 +60,10 @@ for (const [label, makeDriver] of [
     it('manages sketchbooks and clears membership on delete', async () => {
       const driver = makeDriver();
       const repo = new ArtworkRepository(driver);
-      const book = await repo.createSketchbook('Watercolour');
+      const book = await repo.createSketchbook('Watercolor');
       expect(book.id).toBeTruthy();
-      await repo.renameSketchbook(book.id, 'Watercolour Studies');
-      expect((await repo.listSketchbooks())[0].title).toBe('Watercolour Studies');
+      await repo.renameSketchbook(book.id, 'Watercolor Studies');
+      expect((await repo.listSketchbooks())[0].title).toBe('Watercolor Studies');
       const doc = createDocument({ title: 'Wash', sketchbookId: book.id, width: 64, height: 64 });
       await repo.saveDocument(doc);
       await repo.deleteSketchbook(book.id);

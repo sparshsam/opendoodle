@@ -29,7 +29,7 @@ export const FAMILY_LABELS: Record<FamilyId, { label: string; blurb: string }> =
   dry: { label: 'Dry Media', blurb: 'Graphite, pastel, charcoal and chalk' },
   ink: { label: 'Ink & Pen', blurb: 'Nibs, liners and brush pens' },
   marker: { label: 'Markers', blurb: 'Chisel tips that layer and glow' },
-  wet: { label: 'Wet Paint', blurb: 'Watercolour, acrylic and oil' },
+  wet: { label: 'Wet Paint', blurb: 'Watercolor, acrylic and oil' },
   spray: { label: 'Airbrush', blurb: 'Soft atomised mist' },
   eraser: { label: 'Erasers', blurb: 'Hard, soft and kneaded' },
 };

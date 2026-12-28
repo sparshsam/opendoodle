@@ -37,6 +37,17 @@ export interface ImportSummary {
 
 const DEFAULT_SKETCHBOOK_TITLE = 'My Sketchbook';
 
+function pngToDataUrl(png: Uint8Array): string | null {
+  try {
+    let binary = '';
+    for (let i = 0; i < png.length; i++) binary += String.fromCharCode(png[i]);
+    const b64 = typeof btoa === 'function' ? btoa(binary) : Buffer.from(png).toString('base64');
+    return `data:image/png;base64,${b64}`;
+  } catch {
+    return null;
+  }
+}
+
 /**
  * High-level artwork library over a StorageDriver. Handles .doodle serialization, recovery,
  * sketchbooks, settings and whole-library import/export.
@@ -213,7 +224,8 @@ export class ArtworkRepository {
     doc.updatedAt = now;
     doc.sketchbookId = opts.sketchbookId ?? doc.sketchbookId ?? null;
     doc.thumb = undefined;
-    const record = await this.saveDocument(doc, { clearRecovery: false, preview: parsed.preview });
+    const thumb = parsed.preview ? pngToDataUrl(parsed.preview) : null;
+    const record = await this.saveDocument(doc, { clearRecovery: false, preview: parsed.preview, thumb });
     return {
       id: record.id,
       title: record.title,

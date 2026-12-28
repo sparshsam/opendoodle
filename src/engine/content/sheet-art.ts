@@ -384,7 +384,7 @@ export const COLORING_SHEETS: ColoringSheet[] = [
   {
     id: 'mandala-bloom',
     title: 'Mandala Bloom',
-    description: 'A twelve-petal flower mandala for calm, rhythmic colouring',
+    description: 'A twelve-petal flower mandala for calm, rhythmic coloring',
     svg: mandalaBloom(),
     paletteId: 'watercolor',
   },
@@ -405,7 +405,7 @@ export const COLORING_SHEETS: ColoringSheet[] = [
   {
     id: 'stargazer',
     title: 'Stargazer',
-    description: 'A crescent moon, ringed planet and constellations to colour',
+    description: 'A crescent moon, ringed planet and constellations to color',
     svg: stargazer(),
     paletteId: 'pastel',
   },
@@ -426,7 +426,7 @@ export const COLORING_SHEETS: ColoringSheet[] = [
   {
     id: 'geo-garden',
     title: 'Geo Garden',
-    description: 'Arches, cacti and geometric blooms for modern colouring',
+    description: 'Arches, cacti and geometric blooms for modern coloring',
     svg: geoGarden(),
     paletteId: 'acrylic',
   },

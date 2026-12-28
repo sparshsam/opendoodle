@@ -76,7 +76,7 @@ describe('.doodle format', () => {
     doc.recentColors = ['#ffffff', '#000000'];
     const layer1 = doc.layers[0];
     paint(layer1, 30, 40, [255, 0, 0, 255]);
-    paint(layer1, 1600 > 300 ? 300 : 300, 200, [0, 255, 0, 128]);
+    paint(layer1, 300, 200, [0, 255, 0, 128]);
     const layer2 = createLayer({ id: 'overlay', name: 'Overlay', width: 1600, height: 1200, infinite: false });
     layer2.opacity = 0.6;
     layer2.blendMode = 'multiply';

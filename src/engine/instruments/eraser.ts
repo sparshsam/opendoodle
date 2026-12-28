@@ -83,7 +83,7 @@ export function createEraserRenderer(env: InstrumentEnv, def: InstrumentDefiniti
             }
             if (n > 0) {
               const k = p.smudge * 0.3 * falloff;
-              // preserve alpha, smear colour toward neighbours
+              // preserve alpha, smear color toward neighbours
               mixPixel(data, i, r / n, g / n, b / n, data[i + 3] / 255, k);
             }
           }

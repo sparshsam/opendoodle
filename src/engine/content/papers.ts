@@ -54,7 +54,7 @@ export const PAPERS: PaperDef[] = [
   {
     id: 'hot-press',
     name: 'Hot Press',
-    description: 'Smooth watercolour paper',
+    description: 'Smooth watercolor paper',
     baseColor: '#fdfbf5',
     dark: false,
     texture: 'hot-press',
@@ -65,7 +65,7 @@ export const PAPERS: PaperDef[] = [
   {
     id: 'cold-press',
     name: 'Cold Press',
-    description: 'Textured watercolour sheet',
+    description: 'Textured watercolor sheet',
     baseColor: '#fbf8f0',
     dark: false,
     texture: 'cold-press',
@@ -240,9 +240,6 @@ function buildPaperTexture(paper: PaperDef): PaperTextureData {
       toothV = clamp((toothV - 0.5) * 1.6 + 0.5, 0, 1);
 
       let shade = 0; // brightness delta -1..1
-      let r = base.r;
-      let g = base.g;
-      let b = base.b;
       let patternAlpha = 0;
 
       switch (paper.texture) {
@@ -320,9 +317,9 @@ function buildPaperTexture(paper: PaperDef): PaperTextureData {
       }
 
       const mult = 1 + shade;
-      r = base.r * mult;
-      g = base.g * mult;
-      b = base.b * mult;
+      let r = base.r * mult;
+      let g = base.g * mult;
+      let b = base.b * mult;
 
       if (patternAlpha > 0) {
         r = r + (overlayRGB.r - r) * patternAlpha;

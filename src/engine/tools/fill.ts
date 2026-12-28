@@ -8,14 +8,14 @@ import { hasAnyAlpha } from '../surface/tile';
 
 export interface FillOptions {
   layer: TileLayer;
-  /** Sample the composite (line art + colour) or just this layer. */
+  /** Sample the composite (line art + color) or just this layer. */
   getSource: (x: number, y: number) => RGBA;
   x: number;
   y: number;
   color: RGB;
   /** 0–1 opacity of the fill. */
   alpha?: number;
-  /** Colour tolerance 0–255 (Euclidean RGB + alpha). */
+  /** Color tolerance 0–255 (Euclidean RGB + alpha). */
   tolerance?: number;
   /** Fill only the connected region (default true). */
   contiguous?: boolean;

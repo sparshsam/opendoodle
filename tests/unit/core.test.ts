@@ -15,8 +15,8 @@ import { Emitter } from '../../src/engine/core/emitter';
 import { hash2, mulberry32, valueNoise2D } from '../../src/engine/core/rng';
 import { catmullRom, closestOnSegment, pointInPolygon } from '../../src/engine/core/geometry';
 
-describe('colour', () => {
-  it('parses and formats hex colours', () => {
+describe('color', () => {
+  it('parses and formats hex colors', () => {
     expect(hexToRgb('#CC4B2A')).toEqual({ r: 204, g: 75, b: 42 });
     expect(hexToRgb('#fff')).toEqual({ r: 255, g: 255, b: 255 });
     expect(rgbToHex({ r: 204, g: 75, b: 42 })).toBe('#cc4b2a');

@@ -7,6 +7,8 @@ export interface AutosaveOptions {
   /** Maximum wait between saves during continuous activity. */
   maxInterval?: number;
   onStatus?: (status: AutosaveStatus) => void;
+  /** Return true while a save must wait (e.g. a selection is mid-transform). */
+  isBlocked?: () => boolean;
 }
 
 /**
@@ -20,7 +22,8 @@ export class AutosaveScheduler {
   private pending = false;
   private disposed = false;
   private status: AutosaveStatus = 'saved';
-  private readonly opts: Required<Pick<AutosaveOptions, 'save' | 'delay' | 'maxInterval'>> & Pick<AutosaveOptions, 'onStatus'>;
+  private readonly opts: Required<Pick<AutosaveOptions, 'save' | 'delay' | 'maxInterval'>> &
+    Pick<AutosaveOptions, 'onStatus' | 'isBlocked'>;
 
   constructor(opts: AutosaveOptions) {
     this.opts = {
@@ -28,6 +31,7 @@ export class AutosaveScheduler {
       delay: opts.delay ?? 1200,
       maxInterval: opts.maxInterval ?? 8000,
       onStatus: opts.onStatus,
+      isBlocked: opts.isBlocked,
     };
   }
 
@@ -59,6 +63,10 @@ export class AutosaveScheduler {
 
   async flush(): Promise<void> {
     if (this.disposed) return;
+    if (this.opts.isBlocked?.()) {
+      this.markDirty();
+      return;
+    }
     if (this.timer) {
       clearTimeout(this.timer);
       this.timer = null;

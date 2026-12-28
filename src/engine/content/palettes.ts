@@ -14,7 +14,7 @@ function c(name: string, hex: string): PaletteColor {
   return { name, hex };
 }
 
-/** Thoughtfully curated pigment palettes for the OpenDoodle colour tray. */
+/** Thoughtfully curated pigment palettes for the OpenDoodle color tray. */
 export const PALETTES: Palette[] = [
   {
     id: 'graphite-ink',
@@ -39,7 +39,7 @@ export const PALETTES: Palette[] = [
   {
     id: 'colored-pencil',
     name: 'Colored Pencil',
-    description: 'A full tin of waxy coloured pencils',
+    description: 'A full tin of waxy colored pencils',
     colors: [
       c('Crimson', '#c0392b'),
       c('Vermilion', '#e64a2e'),
@@ -117,7 +117,7 @@ export const PALETTES: Palette[] = [
   {
     id: 'acrylic',
     name: 'Gouache & Acrylic',
-    description: 'Saturated, opaque colours with body',
+    description: 'Saturated, opaque colors with body',
     colors: [
       c('Titanium White', '#fafafa'),
       c('Cool Grey', '#b8c0c8'),

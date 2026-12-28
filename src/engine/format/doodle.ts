@@ -406,7 +406,7 @@ export async function parseDoodle(bytes: Uint8Array, opts: ParseOptions = {}): P
 
 export interface FlattenOptions {
   includePaper?: boolean;
-  /** Optional background colour drawn instead of paper. */
+  /** Optional background color drawn instead of paper. */
   background?: { r: number; g: number; b: number } | null;
 }
 

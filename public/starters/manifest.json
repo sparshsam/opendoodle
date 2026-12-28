@@ -1,0 +1,20 @@
+[
+  {
+    "id": "watercolor-horizon",
+    "title": "Watercolor Horizon",
+    "description": "Layered washes, hills and ink birds — try painting over the washes.",
+    "file": "watercolor-horizon.doodle"
+  },
+  {
+    "id": "ink-botanical",
+    "title": "Ink Botanical",
+    "description": "Brush-pen leaves and soft blossoms on warm cream paper.",
+    "file": "ink-botanical.doodle"
+  },
+  {
+    "id": "pencil-study",
+    "title": "Pencil Study",
+    "description": "Graphite shading, charcoal shadow and a soft eraser highlight.",
+    "file": "pencil-study.doodle"
+  }
+]
