@@ -1,0 +1,147 @@
+/* OpenDoodle design tokens — "The Studio Desk" */
+
+:root,
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  /* Canvas surfaces */
+  --bg-base: #000000;
+  --bg-surface: #0d0c0b;
+  --bg-surface-muted: #1a1816;
+  --bg-elevated: #151311;
+  --bg-overlay: rgba(0, 0, 0, 0.72);
+
+  /* Ink */
+  --text-primary: #ffffff;
+  --text-secondary: #a8a29c;
+  --text-muted: #8f8983;
+  --text-inverse: #000000;
+
+  /* Hairlines */
+  --border-default: rgba(255, 255, 255, 0.06);
+  --border-strong: rgba(255, 255, 255, 0.14);
+
+  /* Cinnabar — the one accent */
+  --accent: #cc4b2a;
+  --accent-hover: #db5a37;
+  --accent-press: #b53f20;
+  --accent-ink: #ffffff;
+  --accent-soft: rgba(204, 75, 42, 0.14);
+  --accent-ring: rgba(204, 75, 42, 0.55);
+
+  --error: #ff6b5e;
+  --error-soft: rgba(255, 107, 94, 0.14);
+
+  /* Paper (the artwork sheet on the dark desk) */
+  --desk-backdrop: #050505;
+  --paper-current: #fbf8f1;
+  --paper-edge: rgba(255, 255, 255, 0.06);
+  --paper-shadow: 0 24px 80px rgba(0, 0, 0, 0.65), 0 2px 10px rgba(0, 0, 0, 0.5);
+
+  /* Chrome translucency */
+  --chrome-bg: rgba(10, 9, 8, 0.82);
+  --chrome-border: rgba(255, 255, 255, 0.07);
+  --sheet-bg: #12100e;
+  --sheet-shadow: 0 24px 64px rgba(0, 0, 0, 0.7);
+  --scrim: rgba(0, 0, 0, 0.6);
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+
+  --bg-base: #fdfcfa;
+  --bg-surface: #f5f2ed;
+  --bg-surface-muted: #ece7df;
+  --bg-elevated: #ffffff;
+  --bg-overlay: rgba(20, 18, 16, 0.42);
+
+  --text-primary: #141210;
+  --text-secondary: #4d4843;
+  --text-muted: #6e6862;
+  --text-inverse: #ffffff;
+
+  --border-default: rgba(0, 0, 0, 0.06);
+  --border-strong: rgba(0, 0, 0, 0.14);
+
+  --accent: #cc4b2a;
+  --accent-hover: #b8401f;
+  --accent-press: #a23719;
+  --accent-ink: #ffffff;
+  --accent-soft: rgba(204, 75, 42, 0.1);
+  --accent-ring: rgba(204, 75, 42, 0.5);
+
+  --error: #b3261c;
+  --error-soft: rgba(179, 38, 28, 0.1);
+
+  --desk-backdrop: #efeae1;
+  --paper-current: #ffffff;
+  --paper-edge: rgba(0, 0, 0, 0.06);
+  --paper-shadow: 0 20px 60px rgba(60, 50, 38, 0.14), 0 2px 8px rgba(60, 50, 38, 0.08);
+
+  --chrome-bg: rgba(253, 252, 250, 0.86);
+  --chrome-border: rgba(0, 0, 0, 0.07);
+  --sheet-bg: #ffffff;
+  --sheet-shadow: 0 24px 60px rgba(50, 42, 32, 0.16);
+  --scrim: rgba(20, 18, 16, 0.32);
+}
+
+:root {
+  /* Typography */
+  --font-display: 'Fraunces Variable', 'Iowan Old Style', Georgia, serif;
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: 'Geist Mono Variable', ui-monospace, 'SFMono-Regular', monospace;
+
+  --text-hero: clamp(3.5rem, 9vw, 6rem);
+  --text-section: clamp(2.5rem, 5vw, 3rem);
+  --text-subheading: clamp(1.75rem, 3vw, 2rem);
+  --text-body: 1.125rem;
+  --text-support: 1rem;
+  --text-meta: 0.8125rem;
+
+  /* Layout — architecture playbook spatial system */
+  --space-tiny: 16px;
+  --space-related: 32px;
+  --space-group: 56px;
+  --space-section: 120px;
+  --space-chapter: 180px;
+  --space-viewport: 240px;
+
+  /* Control sub-grid (editor chrome) */
+  --u1: 4px;
+  --u2: 8px;
+  --u3: 12px;
+  --u4: 16px;
+  --u5: 24px;
+  --u6: 32px;
+  --u8: 48px;
+  --u10: 64px;
+
+  /* Containers */
+  --container-reading: 720px;
+  --container-content: 960px;
+  --container-feature: 1200px;
+  --container-wide: 1440px;
+
+  /* Shape */
+  --radius-input: 16px;
+  --radius-sheet: 24px;
+  --radius-pill: 999px;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 140ms;
+  --dur-base: 200ms;
+
+  /* Chrome sizes */
+  --header-height: 64px;
+  --touch-target: 44px;
+  --topbar-height: 56px;
+
+  /* Layering */
+  --z-canvas: 1;
+  --z-overlay: 10;
+  --z-chrome: 20;
+  --z-sheet: 40;
+  --z-dialog: 60;
+  --z-toast: 80;
+}
