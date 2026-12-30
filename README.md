@@ -12,6 +12,7 @@
   <a href="CHANGELOG.md">Changelog</a> ·
   <a href="docs/Artwork-Format.md">.doodle format</a>
 </p>
+<p align="center"><sub>v0.1.0 production build is ready on Vercel; <code>doodle.kovina.org</code> awaits its DNS record — see <a href="docs/Deployment.md">docs/Deployment.md</a>.</sub></p>
 
 <br>
 
@@ -109,7 +110,7 @@ designed to be wrapped by native shells later (see [docs/Platforms.md](docs/Plat
 
 | Version | Date | Highlights |
 |---|---|---|
-| v0.1.0 | Dec 2026 | Complete digital stationery studio: 22 instruments / 6 families, 12 papers, 9 palettes & mix well, layers, selection/transform, fill/shapes/smudge/rulers/symmetry, `.doodle` format, 8 coloring sheets, 3 starters, sketchbooks, autosave + recovery, offline PWA, live at doodle.kovina.org |
+| v0.1.0 | Dec 2026 | Complete digital stationery studio: 22 instruments / 6 families, 12 papers, 9 palettes & mix well, layers, selection/transform, fill/shapes/smudge/rulers/symmetry, `.doodle` format, 8 coloring sheets, 3 starters, sketchbooks, autosave + recovery, offline PWA, production build deployed on Vercel (custom-domain DNS pending) |
 
 [Full changelog →](CHANGELOG.md)
 

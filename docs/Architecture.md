@@ -155,4 +155,7 @@ pipeline — see `Instruments.md`.
 - No cross-tab editing coordination (document-level last-writer-wins).
 - No document resize/crop tool; new pages are 1600×1200 fixed or effectively-bounded infinite.
 - PDF/SVG export not implemented (PNG, transparent PNG, `.doodle`, archive cover the brief).
+- Starter pages (`/starters/`) are excluded from the service-worker precache and runtime-cached on
+  first fetch — they are unavailable offline until opened once online.
 - Native wrappers are documented scaffolding only (see `Platforms.md`).
+- English-only UI; localization is not implemented yet.

@@ -3,6 +3,48 @@
 OpenDoodle is a **static site** built by Vite and hosted on **Vercel** at
 **https://doodle.kovina.org** (domain in Cloudflare zone `kovina.org`, pointing at Vercel).
 
+## Current deployment status (2026-12-29)
+
+- Vercel project `opendoodle` (`prj_noPRzTVqmoQYOcRMcU4w5e40PeKk`, team `sparsh-sams-projects`)
+  is **Git-connected** to `sparshsam/opendoodle`; `main` deploys to production automatically.
+- Latest production deployment is **Ready** and was verified with `vercel curl`: SPA routes
+  (`/`, `/draw/*`, `/sheets`), `/manifest.webmanifest`, `/sw.js` (correct content type) and the
+  strict security headers are served correctly. GitHub Actions CI (verify + Playwright E2E) is
+  green.
+- **Custom domain is not live yet:** `doodle.kovina.org` is added and verified in Vercel (Vercel
+  has the associated kovina.org DNS zone), but **no DNS record has been created in Cloudflare**,
+  so the domain does not resolve. Vercel recommends:
+
+  ```
+  Type: A    Name: doodle    IPv4: 76.76.21.21    Proxy status: DNS only (recommended)
+  ```
+
+  (A CNAME to the Vercel target — existing kovina.org Vercel apps like `resume.kovina.org` use
+  `f813a105c6923adb.vercel-dns-017.com` — also works.) The record must be added in the Cloudflare
+  dashboard (zone `kovina.org` → DNS → Records) or with a token that has `Zone:DNS:Edit`.
+- **Why it is blocked:** the `CLOUDFLARE_API_TOKEN` (`cfat_…`, in `~/.zshrc`, account-owned) can
+  read the kovina.org zone but returns `Authentication error` (code 10000) for
+  `/zones/<id>/dns_records` — it lacks DNS permissions. Do not attempt further DNS changes until
+  the record exists or a DNS-scoped token is provided.
+- **Access protection:** the project's Vercel Authentication is set to
+  `all_except_custom_domains`. `*.vercel.app` deployment URLs require a Vercel login, while
+  **custom domains are public** — so `doodle.kovina.org` becomes publicly reachable as soon as
+  DNS resolves. No project setting change is needed.
+- **Post-DNS verification procedure:**
+  1. DNS: `curl -s "https://dns.google/resolve?name=doodle.kovina.org&type=A"` → answer
+     `76.76.21.21` (or the CNAME target); `vercel domains inspect doodle.kovina.org` → no
+     "not configured properly" warning.
+  2. HTTPS: `curl -sI https://doodle.kovina.org/` → `200`, **no** redirect to
+     `vercel.com/sso-api`, plus `content-security-policy`, `strict-transport-security`,
+     `x-content-type-options`, `x-frame-options`, `referrer-policy`, `permissions-policy`.
+  3. Routes/assets: 200 for `/manifest.webmanifest`, `/sw.js`, `/icons/icon-192.png`,
+     `/icons/icon-512.png`, `/icons/icon-maskable-512.png`, `/social-preview.png`, `/sheets`,
+     `/about`, `/privacy`, `/terms`, and SPA fallback on `/draw/test` (returns `index.html`).
+  4. Browser on `https://doodle.kovina.org`: create a page → draw → wait for "Saved locally" →
+     reload (artwork persists) → service worker registers & offline reload works → export PNG and
+     `.doodle` → zero console errors. Then update the "live" status lines in `README.md` and this
+     file.
+
 ## Build
 
 ```bash
@@ -46,9 +88,9 @@ under production CSP. Keep both in sync when editing headers.
 
 1. `doodle.kovina.org` is attached to the Vercel project (Vercel → Project → Domains, or
    `vercel domains add doodle.kovina.org`).
-2. In Cloudflare (zone `kovina.org`), a DNS record points `doodle` at Vercel's recommended target
-   (`cname.vercel-dns.com`, proxied or DNS-only as configured for the other kovina.org apps).
-   Vercel automatically provisions the TLS certificate once DNS resolves.
+2. In Cloudflare (zone `kovina.org`), add the DNS record Vercel recommends for the domain
+   (`A doodle.kovina.org → 76.76.21.21`, proxy status **DNS only**; a CNAME to the Vercel target
+   also works). Vercel automatically provisions the TLS certificate once DNS resolves.
 3. `www.doodle.kovina.org` redirects to the apex via Vercel's domain settings if configured.
 
 ## Release process
