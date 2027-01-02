@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "description": "OpenDoodle — a free, open-source, local-first digital stationery studio.",
-  "license": "AGPL-3.0-or-later",
+  "license": "GPL-3.0-only",
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",

@@ -1,7 +1,7 @@
 # Contributing to OpenDoodle
 
 Thank you for helping make OpenDoodle better. OpenDoodle is free, open-source software under the
-GNU Affero General Public License v3.0 and follows the
+GNU General Public License v3.0 only (GPL-3.0-only) and follows the
 [Kovina Code of Conduct](CODE_OF_CONDUCT.md).
 
 ## Ways to contribute
