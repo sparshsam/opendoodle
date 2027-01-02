@@ -34,7 +34,7 @@ human-understandable.
 
 ## Kovina principles applied to OpenDoodle
 
-- **Own, understand, keep** — AGPL-3.0; no accounts, telemetry, ads or paid dependencies; all
+- **Own, understand, keep** — GPL-3.0-only; no accounts, telemetry, ads or paid dependencies; all
   artwork in the documented `.doodle` ZIP (plain JSON + PNG layers) with full export/import.
 - **Local-first** — IndexedDB is the source of truth; no backend/fetch for user data; the PWA is
   fully functional offline; data export is a requirement, not a feature.
@@ -137,7 +137,7 @@ craftsmanship and simplicity, not unnecessary complexity:
 
 - **Layout:** `src/engine/` (core logic) · `src/ui/` (React adapter) · `src/sw/` ·
   `tests/{unit,component,e2e}/` · `scripts/` · `docs/` · `platforms/` · `public/` · `assets/` ·
-  root Kovina files (README, LICENSE AGPL-3.0, CHANGELOG, CONTRIBUTING, SECURITY,
+  root Kovina files (README, LICENSE GPL-3.0-only, CHANGELOG, CONTRIBUTING, SECURITY,
   CODE_OF_CONDUCT, SUPPORT, PRIVACY, ROADMAP, CLAUDE.md, AGENTS.md) · `.github/` · `vercel.json`.
 - **Branching/commits:** `main` always deployable; feature branches `feat/*`, `fix/*`, `chore/*`,
   `docs/*`; imperative commits; PRs use the template. Tag releases `vX.Y.Z` and update CHANGELOG.

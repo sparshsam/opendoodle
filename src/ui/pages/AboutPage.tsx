@@ -60,7 +60,7 @@ export default function AboutPage() {
               Kovina
             </a>{' '}
             collection of open-source tools built for ownership, permanence and everyday use. It is licensed under the
-            GNU Affero General Public License v3.0.
+            GNU General Public License v3.0 only (GPL-3.0-only).
           </p>
           <p>
             The source lives at{' '}

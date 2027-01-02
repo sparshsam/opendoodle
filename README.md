@@ -29,7 +29,7 @@ built for industries rather than for the joy of making a mark. OpenDoodle is a s
 Open a blank page and draw immediately — no signup, no setup, no tutorial. Everything you make
 stays on your device in an open format, works offline, and is yours to keep.
 
-- **Free & open source** — AGPL-3.0
+- **Free & open source** — GPL-3.0-only
 - **Local-first** — IndexedDB on your device; automatic saving, recovery journal, export any time
 - **Offline PWA** — install it and draw on a plane
 - **No accounts, no telemetry, no tracking, no ads**

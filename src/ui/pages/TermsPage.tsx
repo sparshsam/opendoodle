@@ -16,7 +16,7 @@ export default function TermsPage() {
         <section className="prose-section">
           <h2>Licence</h2>
           <p>
-            OpenDoodle is free and open-source software released under the GNU Affero General Public License v3.0. You
+            OpenDoodle is free and open-source software released under the GNU General Public License v3.0 only (GPL-3.0-only). You
             are free to use it, study it, share it and modify it under the terms of that licence. The full licence text
             ships with the source code.
           </p>

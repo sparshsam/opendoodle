@@ -185,7 +185,7 @@ variables are required anywhere in the app or build.
 
 ## GitHub, CI & deployment
 
-- **GitHub:** `sparshsam/opendoodle` (public, AGPL-3.0). Topics set. Release `v0.1.0` published.
+- **GitHub:** `sparshsam/opendoodle` (public, GPL-3.0-only). Topics set. Release `v0.1.0` published.
   `main` is protected only operationally (no branch protection configured). Commit convention:
   imperative, scoped (`feat(engine): …`, `docs: …`); PR/issue templates in `.github/`.
 - **CI:** `.github/workflows/ci.yml` on push/PR → `verify` (lint, typecheck, test, build, bundle
